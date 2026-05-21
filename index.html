@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>LuxeStay | Boutique Hotel Booking</title>
+    <!-- Google Fonts & simple reset -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fc;
+            color: #1a2c3e;
+            line-height: 1.4;
+            scroll-behavior: smooth;
+        }
+
+        /* container utility */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header / nav */
+        .navbar {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(2px);
+            background: rgba(255,255,255,0.96);
+        }
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #1e3c4c, #2b5c6f);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .logo i {
+            background: none;
+            color: #2b7a62;
+            margin-right: 6px;
+            background-clip: unset;
+            -webkit-background-clip: unset;
+            color: #2a9d8f;
+        }
+        .nav-links a {
+            margin-left: 28px;
+            text-decoration: none;
+            color: #2c3e4e;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #2a9d8f;
+        }
+
+        /* hero section */
+        .hero {
+            background: linear-gradient(105deg, #eef2f5 0%, #e0e9ef 100%);
+            padding: 3rem 0 2.5rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: #1a3b47;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #2c5a6e;
+            max-width: 600px;
+        }
+
+        /* booking card (main form) */
+        .booking-card {
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            margin-top: -2rem;
+            margin-bottom: 3rem;
+            padding: 1.8rem 2rem 2rem;
+            transition: all 0.2s;
+        }
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 1.8rem;
+            align-items: flex-end;
+        }
+        .input-group {
+            flex: 1;
+            min-width: 160px;
+        }
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            color: #2c6e6b;
+            letter-spacing: 0.3px;
+        }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 20px;
+            border: 1px solid #cfdfe6;
+            background: #fefefe;
+            font-family: 'Inter', monospace;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #2a9d8f;
+            box-shadow: 0 0 0 3px rgba(42,157,143,0.2);
+        }
+        .btn-primary {
+            background: #1e6f5c;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 700;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            font-family: inherit;
+        }
+        .btn-primary:hover {
+            background: #0f5a49;
+            transform: scale(0.98);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .btn-secondary {
+            background: #eef2f5;
+            border: 1px solid #cbdbe2;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+
+        /* room grid */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 2rem 0 1.2rem 0;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: #2a9d8f;
+            border-radius: 4px;
+        }
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0 2rem;
+        }
+        .room-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px -8px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .room-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 32px -12px rgba(0,0,0,0.12);
+        }
+        .room-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .room-info {
+            padding: 1.4rem 1.2rem 1.6rem;
+        }
+        .room-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+        }
+        .room-price {
+            color: #1e6f5c;
+            font-weight: 800;
+        }
+        .room-desc {
+            color: #4a6272;
+            font-size: 0.85rem;
+            margin: 8px 0 12px;
+            line-height: 1.4;
+        }
+        .room-features {
+            display: flex;
+            gap: 12px;
+            margin: 12px 0;
+            font-size: 0.75rem;
+            color: #3c6e71;
+        }
+        .book-now-btn {
+            background: none;
+            border: 2px solid #d0e2e8;
+            padding: 8px 0;
+            width: 100%;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #1e6f5c;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+        .book-now-btn:hover {
+            background: #1e6f5c;
+            border-color: #1e6f5c;
+            color: white;
+        }
+
+        /* booking summary modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 36px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.2);
+            animation: fadeSlide 0.2s ease;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        .modal-content h3 {
+            font-size: 1.8rem;
+            color: #1e6f5c;
+            margin-bottom: 1rem;
+        }
+        .booking-details {
+            background: #f0f6f9;
+            padding: 1rem;
+            border-radius: 24px;
+            margin: 1.2rem 0;
+            text-align: left;
+        }
+        .close-modal {
+            background: #2c3e4e;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            margin-top: 12px;
+            cursor: pointer;
+        }
+        .confirm-booking {
+            background: #2a9d8f;
+            color: white;
+            border: none;
+            margin-left: 12px;
+            padding: 10px 24px;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1a2c3e;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            z-index: 1100;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            display: none;
+            white-space: nowrap;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem 0 2rem;
+            margin-top: 2rem;
+            color: #5f7f8c;
+            border-top: 1px solid #dae6ec;
+        }
+        @media (max-width: 700px) {
+            .form-row { flex-direction: column; gap: 1rem; }
+            .nav-inner { flex-direction: column; gap: 12px; }
+            .nav-links a { margin: 0 12px; }
+            .hero h1 { font-size: 2rem; }
+            .booking-card { padding: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="container nav-inner">
+        <div class="logo">
+            <i class="fas fa-hotel"></i> LuxeStay
+        </div>
+        <div class="nav-links">
+            <a href="#" class="active">Home</a>
+            <a href="#">Rooms</a>
+            <a href="#">Offers</a>
+            <a href="#">Contact</a>
+        </div>
+    </div>
+</div>
+
+<section class="hero">
+    <div class="container">
+        <h1>Find your perfect stay 🌿</h1>
+        <p>Handcrafted comfort, sea-view terraces & city-center charm — book your getaway in seconds.</p>
+    </div>
+</section>
+
+<div class="container">
+    <!-- Booking engine card (search / filter) -->
+    <div class="booking-card">
+        <div class="form-row">
+            <div class="input-group">
+                <label><i class="fas fa-calendar-alt"></i> Check-in</label>
+                <input type="date" id="checkinDate" value="2026-06-15">
+            </div>
+            <div class="input-group">
+                <label><i class="fas fa-calendar-check"></i> Check-out</label>
+                <input type="date" id="checkoutDate" value="2026-06-18">
+            </div>
+            <div class="input-group">
+                <label><i class="fas fa-users"></i> Guests</label>
+                <select id="guestCount">
+                    <option value="1">1 Guest</option>
+                    <option value="2" selected>2 Guests</option>
+                    <option value="3">3 Guests</option>
+                    <option value="4">4 Guests</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label><i class="fas fa-tag"></i> Room type</label>
+                <select id="roomTypeFilter">
+                    <option value="all">All rooms</option>
+                    <option value="deluxe">Deluxe</option>
+                    <option value="suite">Suite</option>
+                    <option value="standard">Standard</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <button class="btn-primary" id="applyFilterBtn"><i class="fas fa-search"></i> Update rooms</button>
+            </div>
+        </div>
+        <div style="font-size: 0.75rem; color:#6b8c9c; margin-top: 6px;">
+            <i class="fas fa-info-circle"></i> Prices shown are per night. Select dates & guests, then pick your room.
+        </div>
+    </div>
+
+    <div>
+        <h2 class="section-title">✨ Signature Rooms</h2>
+    </div>
+    <div id="roomsContainer" class="rooms-grid">
+        <!-- dynamic room cards injected here -->
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p><i class="fas fa-map-marker-alt"></i> 27 Serenity Avenue, Downtown Metropolis  |  <i class="fas fa-phone-alt"></i> +1 (888) 417-5294  |  © LuxeStay Boutique Hotel</p>
+    </div>
+</footer>
+
+<!-- MODAL for booking confirmation -->
+<div id="bookingModal" class="modal">
+    <div class="modal-content">
+        <i class="fas fa-receipt" style="font-size: 2.5rem; color: #2a9d8f;"></i>
+        <h3>Confirm your booking</h3>
+        <div id="modalDetails" class="booking-details"></div>
+        <div>
+            <button class="close-modal" id="closeModalBtn">Cancel</button>
+            <button class="confirm-booking" id="confirmBookingBtn">Confirm Booking</button>
+        </div>
+    </div>
+</div>
+
+<div id="toastMessage" class="toast-msg"></div>
+
+<script>
+    // ---------- ROOM DATABASE ----------
+    const roomsData = [
+        {
+            id: 1,
+            name: "Garden View Deluxe",
+            type: "deluxe",
+            pricePerNight: 189,
+            capacity: 2,
+            description: "Queen bed, private garden terrace, rainfall shower & organic amenities.",
+            image: "https://placehold.co/600x400/e2eef4/2c6e6b?text=Garden+Deluxe",
+            features: ["Garden view", "38 m²", "Breakfast incl."]
+        },
+        {
+            id: 2,
+            name: "Oceanfront Suite",
+            type: "suite",
+            pricePerNight: 349,
+            capacity: 3,
+            description: "Panoramic sea view, king bed, separate living area & soaking tub.",
+            image: "https://placehold.co/600x400/d9e9f0/1f6e62?text=Ocean+Suite",
+            features: ["Ocean view", "78 m²", "VIP lounge access"]
+        },
+        {
+            id: 3,
+            name: "Urban Standard",
+            type: "standard",
+            pricePerNight: 119,
+            capacity: 2,
+            description: "Cozy & smart, high-speed WiFi, ergonomic workspace, city skyline.",
+            image: "https://placehold.co/600x400/eef2f5/406e7c?text=Urban+Standard",
+            features: ["City view", "22 m²", "Smart TV"]
+        },
+        {
+            id: 4,
+            name: "Penthouse Suite",
+            type: "suite",
+            pricePerNight: 579,
+            capacity: 4,
+            description: "Top floor, private rooftop terrace, Jacuzzi & butler service.",
+            image: "https://placehold.co/600x400/c1dfe6/2a5f55?text=Penthouse",
+            features: ["Rooftop", "120 m²", "Butler service"]
+        },
+        {
+            id: 5,
+            name: "Deluxe Twin",
+            type: "deluxe",
+            pricePerNight: 199,
+            capacity: 2,
+            description: "Two twin XL beds, marble bathroom, excellent for friends or colleagues.",
+            image: "https://placehold.co/600x400/d9ecec/336b62?text=Deluxe+Twin",
+            features: ["Twin beds", "42 m²", "Workspace"]
+        },
+        {
+            id: 6,
+            name: "Family Standard",
+            type: "standard",
+            pricePerNight: 159,
+            capacity: 4,
+            description: "Spacious family room, bunk bed option, kid-friendly amenities.",
+            image: "https://placehold.co/600x400/eef4f0/2a7f6e?text=Family+Standard",
+            features: ["Family zone", "55 m²", "Game console"]
+        }
+    ];
+
+    // helper: format date nicely
+    function formatDate(dateString) {
+        if (!dateString) return "N/A";
+        const d = new Date(dateString);
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    // calculate nights between two dates (YYYY-MM-DD)
+    function getNightsCount(checkin, checkout) {
+        const start = new Date(checkin);
+        const end = new Date(checkout);
+        const diffTime = Math.abs(end - start);
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        return diffDays > 0 ? diffDays : 1;
+    }
+
+    // global current selected room & booking context
+    let currentBookingContext = {
+        room: null,
+        checkin: '',
+        checkout: '',
+        guests: 2,
+        nights: 1,
+        total: 0
+    };
+
+    let pendingRoomId = null;
+
+    // render rooms based on filter & guest count + dates (affects availability visually but logic also handles capacity)
+    function renderRooms() {
+        const filterVal = document.getElementById('roomTypeFilter').value;
+        const guestLimit = parseInt(document.getElementById('guestCount').value, 10);
+        const checkin = document.getElementById('checkinDate').value;
+        const checkout = document.getElementById('checkoutDate').value;
+        
+        let filtered = [...roomsData];
+        if (filterVal !== 'all') {
+            filtered = filtered.filter(room => room.type === filterVal);
+        }
+        // capacity filter: hide rooms that cannot accommodate selected guest count
+        filtered = filtered.filter(room => room.capacity >= guestLimit);
+
+        const container = document.getElementById('roomsContainer');
+        if (!container) return;
+        
+        if (filtered.length === 0) {
+            container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding: 3rem; background:#f8fafc; border-radius: 48px;">✨ No rooms match the selected guests capacity or type. Try adjusting filters. ✨</div>`;
+            return;
+        }
+
+        container.innerHTML = filtered.map(room => {
+            // compute nightly price
+            const price = room.pricePerNight;
+            let nights = getNightsCount(checkin, checkout);
+            if (isNaN(nights)) nights = 1;
+            const totalEstimate = price * nights;
+            
+            return `
+                <div class="room-card" data-room-id="${room.id}">
+                    <div class="room-img" style="background-image: url('${room.image}'); background-size:cover; background-position:center;"></div>
+                    <div class="room-info">
+                        <div class="room-name">
+                            <span>${room.name}</span>
+                            <span class="room-price">$${price}</span>
+                        </div>
+                        <div class="room-desc">${room.description}</div>
+                        <div class="room-features">
+                            ${room.features.map(f => `<span><i class="fas fa-check-circle"></i> ${f}</span>`).join('')}
+                        </div>
+                        <div><i class="fas fa-user-friends"></i> Max ${room.capacity} guests &nbsp;|&nbsp; <i class="fas fa-moon"></i> ${nights} night(s)</div>
+                        <div style="font-weight:600; margin: 8px 0;">Total: $${totalEstimate}</div>
+                        <button class="book-now-btn" data-id="${room.id}" data-name="${room.name}" data-price="${price}" data-capacity="${room.capacity}">
+                            <i class="fas fa-calendar-check"></i> Book Now
+                        </button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        // attach event listeners to all "Book Now" buttons after render
+        document.querySelectorAll('.book-now-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const roomId = parseInt(btn.getAttribute('data-id'), 10);
+                const roomName = btn.getAttribute('data-name');
+                const roomPrice = parseFloat(btn.getAttribute('data-price'));
+                const roomCapacity = parseInt(btn.getAttribute('data-capacity'), 10);
+                openBookingModal(roomId, roomName, roomPrice, roomCapacity);
+            });
+        });
+    }
+
+    // open modal with dynamic summary based on current dates & guests
+    function openBookingModal(roomId, roomName, pricePerNight, maxCapacity) {
+        const checkin = document.getElementById('checkinDate').value;
+        const checkout = document.getElementById('checkoutDate').value;
+        let guests = parseInt(document.getElementById('guestCount').value, 10);
+        
+        // double-check capacity vs guests
+        if (guests > maxCapacity) {
+            showToastMessage(`⚠️ This room accommodates max ${maxCapacity} guests. Please adjust guest count.`, 3000);
+            return;
+        }
+        
+        const nights = getNightsCount(checkin, checkout);
+        const totalAmount = pricePerNight * nights;
+        
+        const originalRoom = roomsData.find(r => r.id === roomId);
+        const roomTypeLabel = originalRoom ? originalRoom.type : "Room";
+        
+        const modalDetailsDiv = document.getElementById('modalDetails');
+        modalDetailsDiv.innerHTML = `
+            <p><strong><i class="fas fa-door-open"></i> ${roomName}</strong> (${roomTypeLabel})</p>
+            <p><i class="fas fa-calendar-alt"></i> Check-in: ${formatDate(checkin)}</p>
+            <p><i class="fas fa-calendar-week"></i> Check-out: ${formatDate(checkout)}</p>
+            <p><i class="fas fa-moon"></i> ${nights} night(s) &nbsp;|&nbsp; <i class="fas fa-users"></i> ${guests} guest(s)</p>
+            <p><i class="fas fa-dollar-sign"></i> $${pricePerNight} / night → <strong>Total: $${totalAmount}</strong></p>
+            <hr style="margin:12px 0;">
+            <small>Includes taxes & resort fees. Free cancellation 48h prior.</small>
+        `;
+        
+        // store pending context
+        currentBookingContext = {
+            room: { id: roomId, name: roomName, pricePerNight, maxCapacity, type: roomTypeLabel },
+            checkin: checkin,
+            checkout: checkout,
+            guests: guests,
+            nights: nights,
+            total: totalAmount
+        };
+        
+        const modal = document.getElementById('bookingModal');
+        modal.style.display = 'flex';
+    }
+    
+    function closeModal() {
+        document.getElementById('bookingModal').style.display = 'none';
+        currentBookingContext.room = null;
+    }
+    
+    function confirmBookingAction() {
+        const ctx = currentBookingContext;
+        if (!ctx.room) {
+            closeModal();
+            return;
+        }
+        // final validation (dates & capacity)
+        const guestsNow = parseInt(document.getElementById('guestCount').value, 10);
+        if (guestsNow > ctx.room.maxCapacity) {
+            showToastMessage(`❌ Guest count exceeds room capacity (${ctx.room.maxCapacity}). Please update.`, 3000);
+            closeModal();
+            return;
+        }
+        // Success toast and display summary
+        showToastMessage(`✅ Booking confirmed! ${ctx.room.name} | ${formatDate(ctx.checkin)} to ${formatDate(ctx.checkout)} | Total $${ctx.total}. Enjoy your stay!`, 5000);
+        closeModal();
+        // optional: reset or just keep, but we show success
+        // you could also clear or show console log
+        console.log("Booking successful:", ctx);
+    }
+    
+    function showToastMessage(message, duration = 3000) {
+        const toast = document.getElementById('toastMessage');
+        toast.textContent = message;
+        toast.style.display = 'block';
+        setTimeout(() => {
+            toast.style.display = 'none';
+        }, duration);
+    }
+    
+    // re-render when filter changes, also when date/guest changes (to update totals)
+    function refreshRoomsAndUI() {
+        renderRooms();
+    }
+    
+    // event listeners for date/guest changes + apply button (apply filter also re-render)
+    document.getElementById('applyFilterBtn').addEventListener('click', () => {
+        renderRooms();
+    });
+    document.getElementById('guestCount').addEventListener('change', () => renderRooms());
+    document.getElementById('checkinDate').addEventListener('change', () => renderRooms());
+    document.getElementById('checkoutDate').addEventListener('change', () => renderRooms());
+    document.getElementById('roomTypeFilter').addEventListener('change', () => renderRooms());
+    
+    // modal close handlers
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('confirmBookingBtn').addEventListener('click', confirmBookingAction);
+    window.addEventListener('click', (e) => {
+        const modal = document.getElementById('bookingModal');
+        if (e.target === modal) closeModal();
+    });
+    
+    // set default dates: today + 2 days checkin, +5 nights?
+    function setDefaultDates() {
+        const today = new Date();
+        const tomorrow = new Date(today);
+        tomorrow.setDate(today.getDate() + 2);
+        const checkoutDate = new Date(tomorrow);
+        checkoutDate.setDate(tomorrow.getDate() + 3);
+        
+        const formatYMD = (d) => d.toISOString().split('T')[0];
+        const checkinInput = document.getElementById('checkinDate');
+        const checkoutInput = document.getElementById('checkoutDate');
+        if (checkinInput && !checkinInput.value) checkinInput.value = formatYMD(tomorrow);
+        if (checkoutInput && !checkoutInput.value) checkoutInput.value = formatYMD(checkoutDate);
+        // if initial values are already set, use them
+        if (!checkinInput.value) checkinInput.value = formatYMD(tomorrow);
+        if (!checkoutInput.value) checkoutInput.value = formatYMD(checkoutDate);
+    }
+    
+    setDefaultDates();
+    renderRooms();
+</script>
+</body>
+</html>
